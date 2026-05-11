@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yan Tayouo Tala · Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --bg2: #eeede7;
+    --text: #18180f;
+    --muted: #6a6a60;
+    --accent: #2a6b2a;
+    --accent-light: rgba(42,107,42,0.08);
+    --accent-border: rgba(42,107,42,0.2);
+    --border: rgba(0,0,0,0.08);
+    --card: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(247,246,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+    color: var(--accent); text-decoration: none; letter-spacing: -0.02em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.82rem;
+    font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  .hero {
+    min-height: 100vh; padding: 10rem 2.5rem 6rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent-light); border: 1px solid var(--accent-border);
+    color: var(--accent); font-size: 0.78rem; letter-spacing: 0.1em;
+    text-transform: uppercase; font-weight: 500; padding: 6px 14px;
+    border-radius: 100px; margin-bottom: 1.5rem;
+  }
+
+  .dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em { font-style: italic; color: var(--accent); font-weight: 600; }
+
+  .hero-desc {
+    color: var(--muted); font-size: 1.05rem; font-weight: 300;
+    line-height: 1.75; max-width: 480px; margin-bottom: 2.5rem;
+  }
+
+  .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.75rem 1.75rem; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500;
+    text-decoration: none; transition: all 0.2s; cursor: pointer; border: none;
+  }
+
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1f5221; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: rgba(0,0,0,0.2); background: rgba(0,0,0,0.03); }
+
+  .hero-info {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+
+  .hero-info-item { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 0.85rem; }
+  .hero-info-item svg { color: var(--accent); flex-shrink: 0; }
+
+  .hero-right { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .hero-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 1.5rem; box-shadow: 0 1px 4px rgba(0,0,0,0.05); transition: all 0.2s;
+  }
+  .hero-card:hover { border-color: var(--accent-border); box-shadow: 0 4px 16px rgba(42,107,42,0.08); }
+
+  .hero-card-label { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; margin-bottom: 0.75rem; }
+  .hero-card-value { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+  .hero-card-sub { font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  section { max-width: 1200px; margin: 0 auto; padding: 6rem 2.5rem; }
+
+  .section-header { margin-bottom: 4rem; }
+  .section-num { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 500; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .section-title em { font-style: italic; color: var(--accent); font-weight: 600; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+
+  .skill-group {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 1.75rem; box-shadow: 0 1px 4px rgba(0,0,0,0.04); transition: all 0.3s;
+  }
+  .skill-group:hover { border-color: var(--accent-border); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(42,107,42,0.08); }
+
+  .skill-group-title {
+    font-family: 'Syne', sans-serif; font-size: 0.82rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);
+    margin-bottom: 1.25rem; display: flex; align-items: center; gap: 8px;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .tag {
+    background: var(--bg2); border: 1px solid var(--border); color: var(--text);
+    font-size: 0.82rem; padding: 5px 12px; border-radius: 6px; font-weight: 400; transition: all 0.2s;
+  }
+  .tag:hover { background: var(--accent-light); border-color: var(--accent-border); color: var(--accent); }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+
+  .project-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 2rem; position: relative; overflow: hidden; transition: all 0.3s;
+    text-decoration: none; color: var(--text); display: block;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent); opacity: 0; transition: opacity 0.3s;
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-card:hover { border-color: var(--accent-border); transform: translateY(-4px); box-shadow: 0 8px 24px rgba(42,107,42,0.1); }
+
+  .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .project-name { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; }
+  .project-arrow { color: var(--muted); transition: color 0.2s, transform 0.2s; flex-shrink: 0; }
+  .project-card:hover .project-arrow { color: var(--accent); transform: translate(3px,-3px); }
+  .project-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.65; margin-bottom: 1.5rem; font-weight: 300; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tech-pill { background: var(--accent-light); color: var(--accent); border: 1px solid var(--accent-border); font-size: 0.75rem; padding: 3px 10px; border-radius: 100px; font-weight: 500; }
+
+  .edu-list { display: flex; flex-direction: column; gap: 1.5rem; }
+  .edu-item { display: grid; grid-template-columns: 120px 1fr; gap: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-year { font-size: 0.82rem; color: var(--muted); font-weight: 400; padding-top: 0.15rem; }
+  .edu-degree { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 0.3rem; }
+  .edu-school { font-size: 0.88rem; color: var(--muted); }
+
+  .hobbies-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .hobby {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1rem 1.5rem; font-size: 0.9rem; display: flex; align-items: center; gap: 0.75rem;
+    transition: all 0.2s; color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .hobby:hover { border-color: var(--accent-border); background: var(--accent-light); }
+
+  #contact { background: var(--bg2); max-width: 100%; padding: 6rem 2.5rem; border-top: 1px solid var(--border); }
+
+  .contact-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.2fr; gap: 5rem; align-items: start; }
+
+  .contact-info p { color: var(--muted); font-size: 1rem; font-weight: 300; margin-bottom: 2.5rem; line-height: 1.75; }
+
+  .contact-detail { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; color: var(--text); font-size: 0.9rem; text-decoration: none; transition: color 0.2s; }
+  .contact-detail:hover { color: var(--accent); }
+
+  .contact-detail-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--accent-light); border: 1px solid var(--accent-border);
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--accent);
+  }
+
+  .contact-form { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 2.5rem; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 500; color: var(--muted); margin-bottom: 0.5rem; }
+  .form-group input, .form-group textarea {
+    width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 0.85rem 1rem; color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem; font-weight: 300; outline: none; transition: all 0.2s; resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent-border); background: var(--accent-light); }
+  .form-group textarea { height: 140px; }
+
+  .section-divider { max-width: 1200px; margin: 0 auto; padding: 0 2.5rem; border-bottom: 1px solid var(--border); }
+
+  footer { padding: 2rem 2.5rem; text-align: center; color: var(--muted); font-size: 0.82rem; border-top: 1px solid var(--border); background: var(--bg); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; gap: 3rem; padding: 8rem 1.5rem 4rem; }
+    .hero-right { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .edu-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#accueil" class="nav-logo">YT.dev</a>
+  <ul class="nav-links">
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#formation">Formation</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div id="accueil">
+  <div class="hero">
+    <div class="fade-in">
+      <h1>Tayouo Tala<br /><em>Yan Coling</em></h1>
+      <p class="hero-desc">Étudiant en 2ème année à l'IUC, je conçois des applications web et mobile avec une vraie curiosité pour l'intelligence artificielle. Autonome, motivé, prêt à relever un cycle d'excellence à Paris.</p>
+      <div class="hero-cta">
+        <a href="#projets" class="btn btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+          Voir mes projets
+        </a>
+        <a href="#contact" class="btn btn-ghost">Me contacter</a>
+      </div>
+      <div class="hero-info">
+        <div class="hero-info-item">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Douala, Cameroun
+        </div>
+        <div class="hero-info-item">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.05 2.91 2 2 0 012 .74h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +237 686 019 392
+        </div>
+        <div class="hero-info-item">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          github.com/BLVCKNESSS
+        </div>
+      </div>
+    </div>
+    <div class="hero-right fade-in" style="transition-delay:.2s">
+      <div class="hero-card">
+        <div class="hero-card-label">Actuellement</div>
+        <div class="hero-card-value">IUC Douala</div>
+        <div class="hero-card-sub">Bac+2 Technologie de l'Information · 2ème année</div>
+      </div>
+      <div class="stats-grid">
+        <div class="hero-card">
+          <div class="hero-card-label">Projets GitHub</div>
+          <div class="hero-card-value">19+</div>
+          <div class="hero-card-sub">Repos publics</div>
+        </div>
+      
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Stack principale</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:.25rem">
+          <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+          <span class="tag">Java</span><span class="tag">C#</span><span class="tag">ASP.NET</span><span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<section id="competences">
+  <div class="section-header fade-in">
+    <div class="section-num">01 — Savoir-faire</div>
+    <h2 class="section-title">Ce que je <em>maîtrise</em></h2>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-group fade-in">
+      <div class="skill-group-title"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Front-end</div>
+      <div class="skill-tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Tailwind CSS</span><span class="tag">JavaScript</span></div>
+    </div>
+    <div class="skill-group fade-in" style="transition-delay:.1s">
+      <div class="skill-group-title"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Back-end & Desktop</div>
+      <div class="skill-tags"><span class="tag">Java</span><span class="tag">C</span><span class="tag">C#</span><span class="tag">ASP.NET</span><span class="tag">ADO.NET</span></div>
+    </div>
+    <div class="skill-group fade-in" style="transition-delay:.2s">
+      <div class="skill-group-title"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>Bases de données</div>
+      <div class="skill-tags"><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">SQL Server</span></div>
+    </div>
+    <div class="skill-group fade-in" style="transition-delay:.3s">
+      <div class="skill-group-title"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Outils & Réseaux</div>
+      <div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">TCP/IP</span><span class="tag">Modèle OSI</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="projets">
+  <div class="section-header fade-in">
+    <div class="section-num">02 — Réalisations</div>
+    <h2 class="section-title">Ce que j'ai <em>construit</em></h2>
+  </div>
+  <div class="projects-grid">
+    <a href="https://github.com/BLVCKNESSS/AlgoCraft.io" target="_blank" class="project-card fade-in">
+      <div class="project-header"><div class="project-name">AlgoCraft</div><div class="project-arrow"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div>
+      <p class="project-desc">Plateforme pédagogique de visualisation d'algorithmes de tri et de recherche. Exécution pas-à-pas via une interface interactive.</p>
+      <div class="project-tech"><span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">JavaScript</span></div>
+    </a>
+    <a href="https://github.com/BLVCKNESSS/CakeSpot" target="_blank" class="project-card fade-in" style="transition-delay:.1s">
+      <div class="project-header"><div class="project-name">CakeSpot</div><div class="project-arrow"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div>
+      <p class="project-desc">Site vitrine pour une pâtisserie : galerie de produits, animations CSS et formulaire de contact. Design soigné et entièrement responsive.</p>
+      <div class="project-tech"><span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">JavaScript</span></div>
+    </a>
+    <a href="https://github.com/BLVCKNESSS/weatherAPP" target="_blank" class="project-card fade-in" style="transition-delay:.2s">
+      <div class="project-header"><div class="project-name">WeatherAPP</div><div class="project-arrow"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div>
+      <p class="project-desc">Application météo en temps réel via une API externe. Recherche par ville, affichage de la température, de l'humidité et du vent. Interface mobile-first.</p>
+      <div class="project-tech"><span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">JavaScript</span><span class="tech-pill">API REST</span></div>
+    </a>
+    <a href="https://github.com/BLVCKNESSS" target="_blank" class="project-card fade-in" style="transition-delay:.3s">
+      <div class="project-header"><div class="project-name">CyberTrack</div><div class="project-arrow"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div>
+      <p class="project-desc">Application de suivi orientée sécurité. Interface claire pour monitorer des événements réseau et système en temps réel.</p>
+      <div class="project-tech"><span class="tech-pill">Java</span><span class="tech-pill">C#</span><span class="tech-pill">Réseaux</span></div>
+    </a>
+    <a href="https://github.com/BLVCKNESSS/MortageCalculator" target="_blank" class="project-card fade-in" style="transition-delay:.4s">
+      <div class="project-header"><div class="project-name">Mortgage Calculator</div><div class="project-arrow"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div>
+      <p class="project-desc">Calculateur de prêt immobilier interactif. Mensualités, intérêts et durée calculés dynamiquement avec visualisation claire.</p>
+      <div class="project-tech"><span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">JavaScript</span></div>
+    </a>
+    <a href="https://github.com/BLVCKNESSS/contactChallenge" target="_blank" class="project-card fade-in" style="transition-delay:.5s">
+      <div class="project-header"><div class="project-name">Contact Challenge</div><div class="project-arrow"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div></div>
+      <p class="project-desc">Challenge front-end : formulaire de contact avec validation, animations et design responsive. Exercice de précision CSS.</p>
+      <div class="project-tech"><span class="tech-pill">HTML5</span><span class="tech-pill">CSS3</span><span class="tech-pill">JavaScript</span></div>
+    </a>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section id="formation">
+  <div class="section-header fade-in">
+    <div class="section-num">03 — Parcours académique</div>
+    <h2 class="section-title">Mon <em>parcours</em></h2>
+  </div>
+  <div class="edu-list">
+    <div class="edu-item fade-in">
+      <div class="edu-year">2024 – En cours</div>
+      <div>
+        <div class="edu-degree">Diplôme d'Études Collégiales — Informatique (Bac+2)</div>
+        <div class="edu-school">Institut Universitaire de la Côte (IUC) · Douala, Cameroun</div>
+        <div style="margin-top:.5rem;display:flex;flex-wrap:wrap;gap:6px">
+          <span class="tag" style="font-size:.75rem">Algorithmique</span>
+          <span class="tag" style="font-size:.75rem">POO</span>
+          <span class="tag" style="font-size:.75rem">Bases de données</span>
+          <span class="tag" style="font-size:.75rem">Réseaux</span>
+          <span class="tag" style="font-size:.75rem">Génie logiciel</span>
+        </div>
+      </div>
+    </div>
+
+     <div class="edu-item fade-in">
+      <div class="edu-year">2024</div>
+      <div>
+        <div class="edu-degree">Formation création de sites web</div>
+        <div class="edu-school">MBTAF Fondation – Douala, Cameroun</div>
+      </div>
+    </div>
+
+    <div class="edu-item fade-in">
+      <div class="edu-year">2023 – 2024</div>
+      <div>
+        <div class="edu-degree">GCE Advanced Level — Sciences</div>
+        <div class="edu-school">Royal Bilingual College, Ndogbong · Douala, Cameroun</div>
+      </div>
+    </div>
+    <div class="edu-item fade-in">
+      <div class="edu-year">2021 – 2022</div>
+      <div>
+        <div class="edu-degree">GCE Ordinary Level — Sciences</div>
+        <div class="edu-school">Royal Bilingual College, Ndogbong · Douala, Cameroun</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<section>
+  <div class="section-header fade-in">
+    <div class="section-num">04 — Centres d'intérêt</div>
+    <h2 class="section-title">Ce qui me <em>passionne</em></h2>
+  </div>
+  <div class="hobbies-row fade-in">
+    <div class="hobby"><span style="font-size:1.2rem">&#9917;</span> Football</div>
+    <div class="hobby"><span style="font-size:1.2rem">&#129354;</span> Boxe</div>
+    <div class="hobby"><span style="font-size:1.2rem">&#127946;</span> Natation</div>
+    <div class="hobby"><span style="font-size:1.2rem">&#128214;</span> Lecture</div>
+    <div class="hobby"><span style="font-size:1.2rem">&#127918;</span> Gaming</div>
+  </div>
+</section>
+
+<div id="contact">
+  <div class="contact-inner">
+    <div class="contact-info fade-in">
+      <div class="section-num">05 — Échangeons</div>
+      <h2 class="section-title" style="margin-bottom:1.5rem">Discutons <em>ensemble</em></h2>
+      <p>Une question, une opportunité ou juste envie d'échanger sur un projet ? Envoie-moi un message, je réponds rapidement.</p>
+      <a href="tel:+237686019392" class="contact-detail">
+        <div class="contact-detail-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11.5 19.79 19.79 0 01.05 2.91 2 2 0 012 .74h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        +237 686 019 392
+      </a>
+      <a href="mailto:yan.tayouo22@gmail.com" class="contact-detail">
+        <div class="contact-detail-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        yan.tayouo22@gmail.com
+      </a>
+      <a href="https://github.com/BLVCKNESSS" target="_blank" class="contact-detail">
+        <div class="contact-detail-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg></div>
+        github.com/BLVCKNESSS
+      </a>
+      <div class="contact-detail" style="color:var(--muted);cursor:default">
+        <div class="contact-detail-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        Douala, Cameroun · Disponible 
+      </div>
+    </div>
+
+    <div class="contact-form fade-in" style="transition-delay:.2s">
+      <div class="form-group">
+        <label for="senderName">Nom</label>
+        <input type="text" id="senderName" placeholder="Votre nom complet" />
+      </div>
+      <div class="form-group">
+        <label for="senderEmail">Email</label>
+        <input type="email" id="senderEmail" placeholder="votre@email.com" />
+      </div>
+      <div class="form-group">
+        <label for="senderMessage">Message</label>
+        <textarea id="senderMessage" placeholder="Décrivez votre projet ou votre demande..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="sendMail()" style="width:100%;justify-content:center;font-size:.95rem;padding:1rem">
+        Envoyer le message
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+      <p style="font-size:.78rem;color:var(--muted);text-align:center;margin-top:.75rem">
+        Votre application email s'ouvrira avec le message pré-rempli.
+      </p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Tayouo Tala Yan Coling · <a href="mailto:yan.tayouo22@gmail.com">yan.tayouo22@gmail.com</a> </p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  function sendMail() {
+    const name    = document.getElementById('senderName').value.trim();
+    const email   = document.getElementById('senderEmail').value.trim();
+    const message = document.getElementById('senderMessage').value.trim();
+
+    if (!name || !email || !message) {
+      alert('Merci de remplir tous les champs avant d\'envoyer.');
+      return;
+    }
+
+    const subject = encodeURIComponent('Message depuis ton portfolio – ' + name);
+    const body = encodeURIComponent(
+      'Nom : ' + name + '\n' +
+      'Email : ' + email + '\n\n' +
+      'Message :\n' + message
+    );
+
+    window.location.href = 'mailto:yan.tayouo22@gmail.com?subject=' + subject + '&body=' + body;
+  }
+</script>
+
+</body>
+</html>
